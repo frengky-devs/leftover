@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-26-intel] # Apple silicon and Intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: swift --version
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+      - name: Build app bundle
+        run: scripts/build-app.sh
+      - name: Check app bundle
+        run: |
+          lipo -archs build/Leftover.app/Contents/MacOS/Leftover
+          lipo build/Leftover.app/Contents/MacOS/Leftover -verify_arch arm64
+          lipo build/Leftover.app/Contents/MacOS/Leftover -verify_arch x86_64
+          codesign --verify --deep --strict build/Leftover.app

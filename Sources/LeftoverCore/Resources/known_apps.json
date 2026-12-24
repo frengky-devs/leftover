@@ -1,0 +1,839 @@
+{
+  "_about": "Known apps and tools. Each entry: 'pattern' is a case-insensitive regex matched against a folder name (first match wins, so put specific patterns before general ones); 'app' is the name shown to the user; 'what' says what the folder holds; 'data' lists user data it may hold, and an item with it is never Safe (empty if none); 'rebuild' says what happens after removal; optional 'keep': true always marks it Keep; optional 'locations' limits it to those places, such as [\"home_dot\"].",
+  "entries": [
+    {
+      "pattern": "^\\.ssh$",
+      "app": "SSH",
+      "what": "keys and settings for connecting to other computers",
+      "data": "private keys, which can't be recreated",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.gnupg$",
+      "app": "GnuPG",
+      "what": "encryption keys and settings",
+      "data": "private keys, which can't be recreated",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.password-store$",
+      "app": "pass",
+      "what": "an encrypted password store",
+      "data": "your passwords",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.netrc$",
+      "app": "Command-line tools",
+      "what": "sign-ins for servers",
+      "data": "passwords and tokens",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.kube$",
+      "app": "Kubernetes",
+      "what": "settings for connecting to clusters",
+      "data": "cluster addresses and sign-ins",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.aws$",
+      "app": "AWS CLI",
+      "what": "settings for Amazon Web Services",
+      "data": "access keys and profiles",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.docker$",
+      "app": "Docker",
+      "what": "Docker's command-line settings",
+      "data": "registry sign-ins and connection settings",
+      "rebuild": "",
+      "keep": true,
+      "locations": ["home_dot"]
+    },
+    {
+      "pattern": "^\\.config$",
+      "app": "Command-line tools",
+      "what": "settings of many command-line tools",
+      "data": "settings and sign-ins you may not have anywhere else",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.?electrum$|org\\.electrum\\.electrum",
+      "app": "Electrum",
+      "what": "a Bitcoin wallet",
+      "data": "wallet files; without them or the seed phrase the money is lost",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^exodus$",
+      "app": "Exodus",
+      "what": "a cryptocurrency wallet",
+      "data": "wallet files; without them or the recovery phrase the money is lost",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^ledger (live|wallet)$|com\\.ledger\\.live",
+      "app": "Ledger Live",
+      "what": "an app for Ledger hardware wallets",
+      "data": "accounts and settings",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.?bitcoin$|org\\.bitcoin(foundation)?\\.bitcoin-qt",
+      "app": "Bitcoin Core",
+      "what": "a Bitcoin wallet and a copy of the blockchain",
+      "data": "wallet files; without them the money is lost",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.?ethereum$",
+      "app": "Ethereum",
+      "what": "Ethereum keys and chain data",
+      "data": "account keys; without them the money is lost",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^mobilesync$",
+      "app": "iPhone and iPad backups",
+      "what": "backups of iPhones and iPads made on this Mac",
+      "data": "device backups, which may be the only copy",
+      "rebuild": "",
+      "keep": true,
+      "locations": ["appsupport"]
+    },
+    {
+      "pattern": "^byhost$",
+      "app": "macOS",
+      "what": "settings that apply only to this Mac",
+      "data": "settings of macOS and your apps",
+      "rebuild": "",
+      "keep": true,
+      "locations": ["prefs"]
+    },
+    {
+      "pattern": "^ubf8t346g9\\.office$",
+      "app": "Microsoft Office",
+      "what": "data shared by the Office apps, including Outlook's mail",
+      "data": "Outlook mail, calendars and templates",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^leftoverai$|^dev\\.frengky\\.leftover(\\.|$)",
+      "app": "Leftover",
+      "what": "this app's own data",
+      "data": "your choices and the last scan",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^com\\.apple\\.safari",
+      "app": "Safari",
+      "what": "Safari's browser data",
+      "data": "website data and settings",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.android$",
+      "app": "Android tools",
+      "what": "settings and emulators of the Android tools",
+      "data": "your debug signing key, device keys and emulators",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^google$",
+      "app": "Google apps",
+      "what": "data of Google apps, such as Chrome and Android Studio",
+      "data": "browser profiles, and Android Studio settings and local history",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^androidstudio|com\\.google\\.android\\.studio",
+      "app": "Android Studio",
+      "what": "Android Studio settings, indexes and logs",
+      "data": "settings and local history of your files",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.?rclone$",
+      "app": "rclone",
+      "what": "rclone settings and cached files",
+      "data": "saved connections, and files that are not uploaded yet",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^pypoetry$",
+      "app": "Poetry",
+      "what": "packages and virtual environments made by Poetry",
+      "data": "virtual environments your projects may be using",
+      "rebuild": "Poetry downloads packages again when needed."
+    },
+    {
+      "pattern": "^huggingface$",
+      "app": "Hugging Face",
+      "what": "downloaded models and datasets",
+      "data": "your access token, and models that are large to download again",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^spotify$|com\\.spotify\\.client",
+      "app": "Spotify",
+      "what": "Spotify app data",
+      "data": "music and podcasts downloaded for offline listening",
+      "rebuild": "Spotify downloads them again after you sign in."
+    },
+    {
+      "pattern": "^zoom(\\.us)?$|^us\\.zoom\\.|\\.us\\.zoom\\.",
+      "app": "Zoom",
+      "what": "Zoom app data",
+      "data": "settings and saved chats",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^discord$|com\\.hnc\\.discord",
+      "app": "Discord",
+      "what": "Discord app data",
+      "data": "sign-in and settings",
+      "rebuild": "Messages live in your Discord account."
+    },
+    {
+      "pattern": "^docker( desktop)?$|com\\.docker\\.|group\\.com\\.docker",
+      "app": "Docker",
+      "what": "Docker Desktop data",
+      "data": "images, containers and volumes, which may hold databases",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^notion$|^notion\\.id",
+      "app": "Notion",
+      "what": "Notion app data",
+      "data": "changes made offline that are not synced yet",
+      "rebuild": "Synced pages live in your Notion account."
+    },
+    {
+      "pattern": "^firefox$|^mozilla$|org\\.mozilla\\.firefox",
+      "app": "Firefox",
+      "what": "Firefox browser data",
+      "data": "bookmarks, history and saved passwords",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^telegram desktop$|com\\.tdesktop\\.telegram|ru\\.keepcoder\\.telegram",
+      "app": "Telegram",
+      "what": "Telegram app data",
+      "data": "sign-in, secret chats and downloaded media",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^signal$|org\\.whispersystems\\.signal-desktop",
+      "app": "Signal",
+      "what": "Signal app data",
+      "data": "message history, which Signal does not keep online",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.?dropbox$|com\\.getdropbox\\.dropbox|com\\.dropbox\\.",
+      "app": "Dropbox",
+      "what": "Dropbox sync data",
+      "data": "files that are not uploaded yet",
+      "rebuild": "Synced files live in your Dropbox account."
+    },
+    {
+      "pattern": "google\\.drivefs|^drivefs$",
+      "app": "Google Drive",
+      "what": "Google Drive sync data",
+      "data": "files that are not uploaded yet",
+      "rebuild": "Synced files live in your Google account."
+    },
+    {
+      "pattern": "1password|com\\.agilebits\\.onepassword",
+      "app": "1Password",
+      "what": "1Password app data",
+      "data": "password vaults",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^bitwarden$|com\\.bitwarden\\.desktop",
+      "app": "Bitwarden",
+      "what": "Bitwarden app data",
+      "data": "an encrypted copy of your vault",
+      "rebuild": "Your vault lives in your Bitwarden account."
+    },
+    {
+      "pattern": "^epic$|com\\.epicgames\\.",
+      "app": "Epic Games",
+      "what": "Epic Games Launcher data",
+      "data": "game settings and saves that are not in the cloud",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^adobe$|com\\.adobe\\.",
+      "app": "Adobe Creative Cloud",
+      "what": "settings and working files of Adobe apps",
+      "data": "presets, plug-ins and automatically saved projects",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^vlc$|org\\.videolan\\.vlc",
+      "app": "VLC",
+      "what": "VLC settings and playback history",
+      "data": "settings and playlists",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^obs-studio$|com\\.obsproject\\.obs-studio",
+      "app": "OBS Studio",
+      "what": "OBS Studio settings",
+      "data": "scenes, profiles and stream keys",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^iterm2?$|com\\.googlecode\\.iterm2",
+      "app": "iTerm2",
+      "what": "iTerm2 settings",
+      "data": "profiles, scripts and settings",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^homebrew$",
+      "app": "Homebrew",
+      "what": "downloads and logs kept by Homebrew",
+      "data": "",
+      "rebuild": "Homebrew downloads packages again when needed.",
+      "locations": ["caches", "logs"]
+    },
+    {
+      "pattern": "^sublime (text|merge)|com\\.sublime(text|merge)\\.",
+      "app": "Sublime Text",
+      "what": "Sublime Text or Sublime Merge data",
+      "data": "settings, packages and unsaved files",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.?cursor$|com\\.todesktop\\.230313mzl4w4u92",
+      "app": "Cursor",
+      "what": "Cursor editor data",
+      "data": "settings, extensions and AI chat history",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^arc$|company\\.thebrowser\\.browser",
+      "app": "Arc",
+      "what": "Arc browser data",
+      "data": "spaces, history and saved passwords",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^bravesoftware$|com\\.brave\\.browser",
+      "app": "Brave",
+      "what": "Brave browser data",
+      "data": "bookmarks, history and saved passwords",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^microsoft edge|com\\.microsoft\\.edgemac",
+      "app": "Microsoft Edge",
+      "what": "Edge browser data",
+      "data": "bookmarks, history and saved passwords",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^(vivaldi|chromium)$|com\\.vivaldi\\.vivaldi|org\\.chromium\\.chromium",
+      "app": "Web browser",
+      "what": "browser profile",
+      "data": "bookmarks, history and saved passwords",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^microsoft teams|com\\.microsoft\\.teams",
+      "app": "Microsoft Teams",
+      "what": "Teams app data",
+      "data": "sign-in and settings",
+      "rebuild": "Messages live in your Microsoft account."
+    },
+    {
+      "pattern": "^skype$|com\\.skype\\.skype",
+      "app": "Skype",
+      "what": "Skype app data",
+      "data": "chat history",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^raycast$|com\\.raycast\\.macos",
+      "app": "Raycast",
+      "what": "Raycast app data",
+      "data": "snippets, notes, clipboard history and settings",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^alfred( \\d+)?$|com\\.runningwithcrayons\\.alfred",
+      "app": "Alfred",
+      "what": "Alfred app data",
+      "data": "workflows, snippets and clipboard history",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^rectangle$|com\\.knollsoft\\.rectangle",
+      "app": "Rectangle",
+      "what": "Rectangle settings",
+      "data": "your window shortcuts",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^parallels|com\\.parallels\\.",
+      "app": "Parallels Desktop",
+      "what": "Parallels Desktop data",
+      "data": "virtual machine settings and disks",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^vmware fusion$|com\\.vmware\\.fusion",
+      "app": "VMware Fusion",
+      "what": "VMware Fusion data",
+      "data": "virtual machine settings and disks",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^virtualbox$|org\\.virtualbox\\.",
+      "app": "VirtualBox",
+      "what": "VirtualBox data",
+      "data": "virtual machine settings and disks",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.orbstack$|dev\\.kdrag0n\\.macvirt|dev\\.orbstack",
+      "app": "OrbStack",
+      "what": "OrbStack data",
+      "data": "virtual disks with containers and Linux machines",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.(lima|colima)$",
+      "app": "Lima",
+      "what": "Linux virtual machines made by Lima or Colima",
+      "data": "virtual disks, which may hold containers and their data",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^org\\.swift\\.swiftpm$",
+      "app": "Swift Package Manager",
+      "what": "downloaded Swift packages",
+      "data": "",
+      "rebuild": "Swift downloads packages again when needed."
+    },
+    {
+      "pattern": "^steam$|com\\.valvesoftware\\.steam",
+      "app": "Steam",
+      "what": "Steam client data",
+      "data": "game saves that are not in Steam Cloud, and downloaded games",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.gradle$",
+      "app": "Gradle",
+      "what": "Gradle's home folder",
+      "data": "your Gradle settings",
+      "rebuild": "",
+      "locations": ["home_dot"]
+    },
+    {
+      "pattern": "^[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}$",
+      "app": "iOS Simulator",
+      "what": "a simulator device",
+      "data": "apps installed in the simulator and their data",
+      "rebuild": "Xcode can create it again, but it starts empty.",
+      "locations": ["xcode"]
+    },
+    {
+      "pattern": "^(gradle\\.properties|init\\.gradle(\\.kts)?|init\\.d)$",
+      "app": "Gradle",
+      "what": "your own settings for Gradle",
+      "data": "Gradle settings you wrote, which may include signing passwords",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^\\.nvm$",
+      "app": "nvm",
+      "what": "nvm and the Node.js versions it installed",
+      "data": "the Node.js versions you use and their global packages",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.rustup$",
+      "app": "Rust (rustup)",
+      "what": "rustup and the Rust toolchains it installed",
+      "data": "",
+      "rebuild": ""
+    },
+    {
+      "pattern": "\\.shipit$",
+      "app": "App updater",
+      "what": "a downloaded update waiting to be installed",
+      "data": "",
+      "rebuild": "The app downloads the update again."
+    },
+    {
+      "pattern": "windsurf|exafunction",
+      "app": "Windsurf",
+      "what": "Windsurf editor data",
+      "data": "settings, extensions and AI chat history",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^code$|vscode|com\\.microsoft\\.vscode",
+      "app": "VS Code",
+      "what": "VS Code settings and extensions",
+      "data": "settings, extensions, recent workspaces and unsaved editor backups",
+      "rebuild": ""
+    },
+    {
+      "pattern": "whatsapp",
+      "app": "WhatsApp",
+      "what": "WhatsApp data",
+      "data": "chat history and media (usually also on your phone)",
+      "rebuild": ""
+    },
+    {
+      "pattern": "obsidian",
+      "app": "Obsidian",
+      "what": "Obsidian app settings",
+      "data": "app settings only; vaults are stored elsewhere",
+      "rebuild": ""
+    },
+    {
+      "pattern": "\\baffine\\b",
+      "app": "AFFiNE",
+      "what": "AFFiNE workspace data",
+      "data": "local-only workspaces and documents",
+      "rebuild": ""
+    },
+    {
+      "pattern": "anytype",
+      "app": "Anytype",
+      "what": "Anytype data",
+      "data": "local spaces and objects that may not be synced",
+      "rebuild": ""
+    },
+    {
+      "pattern": "appflowy",
+      "app": "AppFlowy",
+      "what": "AppFlowy data",
+      "data": "local workspaces and documents",
+      "rebuild": ""
+    },
+    {
+      "pattern": "postman",
+      "app": "Postman",
+      "what": "Postman data",
+      "data": "collections and environments that are not synced to an account",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^figma$|com\\.figma\\.",
+      "app": "Figma",
+      "what": "Figma desktop cache and settings",
+      "data": "",
+      "rebuild": "Designs live in your Figma account."
+    },
+    {
+      "pattern": "jetbrains|intellij|^\\.?fleet$|^ideaic",
+      "app": "JetBrains IDE",
+      "what": "settings, plugins, caches and logs of JetBrains IDEs",
+      "data": "IDE settings and local history of your files",
+      "rebuild": ""
+    },
+    {
+      "pattern": "github ?desktop|githubclient",
+      "app": "GitHub Desktop",
+      "what": "GitHub Desktop settings",
+      "data": "",
+      "rebuild": "Your repositories are stored elsewhere."
+    },
+    {
+      "pattern": "onedrive|sharepoint",
+      "app": "OneDrive",
+      "what": "OneDrive sync settings",
+      "data": "files that are not uploaded yet",
+      "rebuild": "Synced files live in your Microsoft account."
+    },
+    {
+      "pattern": "com\\.microsoft\\.(excel|word|powerpoint|outlook|onenote|office|shared|autoupdate)|^ubf8t346g9\\.|^microsoft$",
+      "app": "Microsoft Office",
+      "what": "Office settings and caches",
+      "data": "mail, and automatically saved documents",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^slack$|com\\.tinyspeck\\.slackmacgap",
+      "app": "Slack",
+      "what": "Slack's cached files and app data",
+      "data": "signed-in workspaces and downloaded messages",
+      "rebuild": "Slack downloads messages again after you sign in."
+    },
+    {
+      "pattern": "google ?chrome|com\\.google\\.chrome",
+      "app": "Google Chrome",
+      "what": "Chrome's browser data",
+      "data": "bookmarks, history, open tabs and saved passwords",
+      "rebuild": ""
+    },
+    {
+      "pattern": "roblox",
+      "app": "Roblox Studio",
+      "what": "Roblox Studio preferences",
+      "data": "",
+      "rebuild": ""
+    },
+    {
+      "pattern": "bluestacks",
+      "app": "BlueStacks",
+      "what": "BlueStacks Android emulator data",
+      "data": "virtual disks with Android apps, games and their data",
+      "rebuild": ""
+    },
+    {
+      "pattern": "proxyman",
+      "app": "Proxyman",
+      "what": "Proxyman settings",
+      "data": "",
+      "rebuild": ""
+    },
+    {
+      "pattern": "\\butm\\b|utmapp",
+      "app": "UTM",
+      "what": "UTM virtual machine data",
+      "data": "virtual machine disks",
+      "rebuild": ""
+    },
+    {
+      "pattern": "cloud-code|google\\.gct|google-vscode-extension",
+      "app": "Google Cloud Code",
+      "what": "Cloud Code editor-extension data",
+      "data": "",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^zed$|zed-personal",
+      "app": "Zed",
+      "what": "Zed editor data",
+      "data": "settings and workspace history",
+      "rebuild": ""
+    },
+    {
+      "pattern": "\\.avd$",
+      "app": "Android emulator",
+      "what": "an Android emulator (virtual device)",
+      "data": "apps installed in the emulator and their data",
+      "rebuild": "Android Studio can recreate the device, but it starts empty."
+    },
+    {
+      "pattern": "^android-\\d",
+      "app": "Android SDK",
+      "what": "an Android system image used by emulators",
+      "data": "",
+      "rebuild": "Android Studio's SDK Manager can download it again.",
+      "locations": ["toolchain"]
+    },
+    {
+      "pattern": "kotlin-native-prebuilt",
+      "app": "Kotlin/Native",
+      "what": "a Kotlin/Native compiler",
+      "data": "",
+      "rebuild": "Gradle downloads it again when a project needs it."
+    },
+    {
+      "pattern": "^dependencies$",
+      "app": "Kotlin/Native",
+      "what": "Kotlin/Native toolchain dependencies (LLVM, sysroots)",
+      "data": "",
+      "rebuild": "Gradle downloads them again when needed.",
+      "locations": ["toolchain"]
+    },
+    {
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "app": "Node.js (nvm)",
+      "what": "a Node.js version installed with nvm",
+      "data": "globally installed npm packages for this version",
+      "rebuild": "Reinstall with nvm install.",
+      "locations": ["toolchain"]
+    },
+    {
+      "pattern": "-apple-darwin$",
+      "app": "Rust (rustup)",
+      "what": "a Rust toolchain",
+      "data": "",
+      "rebuild": "Reinstall with rustup toolchain install.",
+      "locations": ["toolchain"]
+    },
+    {
+      "pattern": "^(daemon|jdks|wrapper|nodejs|binaryen|native|caches|build-scan-data|kotlin-profile)$",
+      "app": "Gradle",
+      "what": "files Gradle downloaded or generated",
+      "data": "",
+      "rebuild": "Gradle downloads or regenerates them on the next build.",
+      "locations": ["toolchain"]
+    },
+    {
+      "pattern": "^_(cacache|npx|logs)$",
+      "app": "npm",
+      "what": "npm's download cache",
+      "data": "",
+      "rebuild": "npm downloads packages again when needed.",
+      "locations": ["toolchain"]
+    },
+    {
+      "pattern": "^(build|dist|\\.build|target|__pycache__|pods|node_modules|\\.venv|venv|\\.gradle|\\.kotlin|\\.next|\\.dart_tool|deriveddata)$",
+      "app": "Project build",
+      "what": "build output for a project",
+      "data": "",
+      "rebuild": "Rebuilt the next time you build the project.",
+      "locations": ["project"]
+    },
+    {
+      "pattern": "^\\.cache$",
+      "app": "Command-line tools",
+      "what": "a shared cache folder used by many command-line tools",
+      "data": "sign-ins and downloaded models that some tools keep there",
+      "rebuild": "Most tools rebuild their own cache.",
+      "locations": ["home_dot"]
+    },
+    {
+      "pattern": "^(uv|pip|pip-tools|pnpm|yarn|go-build|golangci-lint|node|node-gyp|typescript|pre-commit|ruff|mypy|black|ccache|sccache|clangd|composer|deno|electron|electron-builder|puppeteer|prisma|bazelisk|firebase|gh|phpactor|selenium|solargraph|buf|fontconfig|mesa_shader_cache)$",
+      "app": "Command-line tool cache",
+      "what": "a cache for a command-line tool",
+      "data": "",
+      "rebuild": "The tool rebuilds it when needed.",
+      "locations": ["toolchain", "caches"]
+    },
+    {
+      "pattern": "^\\.sdkman$",
+      "app": "SDKMAN",
+      "what": "SDKMAN and the Java SDKs it installed",
+      "data": "",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.skiko$",
+      "app": "Compose Multiplatform",
+      "what": "Skia native libraries cached by Compose Desktop",
+      "data": "",
+      "rebuild": "Downloaded again when a Compose Desktop app runs."
+    },
+    {
+      "pattern": "^\\.?cocoapods$",
+      "app": "CocoaPods",
+      "what": "spec repositories and downloads kept by CocoaPods",
+      "data": "",
+      "rebuild": "pod install downloads it again."
+    },
+    {
+      "pattern": "^\\.mcp-auth$",
+      "app": "MCP tools",
+      "what": "sign-in tokens for MCP servers",
+      "data": "saved sign-ins (you would need to sign in again)",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "crashreporter|crashpad|sentrycrash",
+      "app": "Crash reporter",
+      "what": "saved crash reports",
+      "data": "",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "app": "Unknown sandboxed app",
+      "what": "a sandboxed app container with a random ID",
+      "data": "unknown: the name does not say which app owns it",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.konan$",
+      "app": "Kotlin/Native",
+      "what": "Kotlin/Native compilers and their dependencies",
+      "data": "",
+      "rebuild": "Gradle downloads what a project needs."
+    },
+    {
+      "pattern": "^\\.zsh_sessions$",
+      "app": "zsh (Terminal)",
+      "what": "saved shell history for each Terminal window",
+      "data": "command history per window",
+      "rebuild": "",
+      "keep": true
+    },
+    {
+      "pattern": "^(create-next-app|nextjs)-nodejs$",
+      "app": "Next.js CLI",
+      "what": "Next.js command-line settings",
+      "data": "",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.?qemu$",
+      "app": "QEMU",
+      "what": "QEMU virtual machine data",
+      "data": "virtual disks",
+      "rebuild": ""
+    },
+    {
+      "pattern": "com\\.qtproject",
+      "app": "Qt app",
+      "what": "settings from an app built with Qt",
+      "data": "",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^vitest$",
+      "app": "Vitest",
+      "what": "Vitest test-runner data",
+      "data": "",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^prebuild",
+      "app": "prebuild (npm)",
+      "what": "prebuilt native npm modules",
+      "data": "",
+      "rebuild": "Downloaded again on npm install."
+    },
+    {
+      "pattern": "^codex-runtimes$|^\\.?codex$|com\\.openai|^openai$",
+      "app": "ChatGPT / Codex",
+      "what": "data of OpenAI apps",
+      "data": "session history and sign-in",
+      "rebuild": ""
+    },
+    {
+      "pattern": "^\\.swiftpm$",
+      "app": "Swift Package Manager",
+      "what": "Swift Package Manager settings",
+      "data": "package registry settings and trusted signing certificates",
+      "rebuild": ""
+    },
+    {
+      "pattern": "\\.binarycookies$",
+      "app": "Web cookies",
+      "what": "web cookies saved by an app",
+      "data": "sign-ins inside that app",
+      "rebuild": ""
+    }
+  ]
+}
